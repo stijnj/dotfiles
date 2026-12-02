@@ -4,7 +4,9 @@
 theme = Catppuccin Macchiato
 
 # ── Font ────────────────────────────────────────────────────────────────────
-font-family = "JetBrainsMono Nerd Font"
+# OpenMono Nerd = OpenMono + Nerd Font icons (starship's prompt needs them).
+# Installed by .chezmoiscripts/run_onchange_before_15-openmono.sh.
+font-family = "OpenMono Nerd"
 font-style = Regular
 font-size = 14
 font-thicken = true

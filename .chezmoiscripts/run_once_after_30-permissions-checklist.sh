@@ -49,7 +49,12 @@ cat <<'TXT'
            "fontawesome_token[password]=<token>"
      The old tokens are in ~/dotfiles-backup-2026-08-26/home/.npmrc.
 
+  5. Default browser
+     System Settings > Desktop & Dock > Default web browser
+     Edge on the work Mac, Zen on the personal one.
+
   Then:  dotfiles-doctor
+  Later: dotfiles-update   (pull + apply + doctor, on whichever Mac is behind)
 ────────────────────────────────────────────────────────────────────────
 
 TXT

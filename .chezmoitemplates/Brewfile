@@ -1,7 +1,11 @@
 # Brewfile — applied by .chezmoiscripts/run_onchange_before_10-homebrew.sh.tmpl
 #
 # Captured from this machine on 2026-08-26, plus what the adopted Omarchy
-# configs actually require. Work-only tooling is gated behind .work.
+# configs actually require. Reviewed against what is actually installed and
+# used on 2026-12-02. Work-only tooling is gated behind .work.
+#
+# Installed something new with brew? `dotfiles-doctor` lists everything that is
+# installed but not recorded here, so the other machine does not fall behind.
 
 # ── Super key + launcher ────────────────────────────────────────────────────
 cask "karabiner-elements"            # needs a driver extension approved by hand
@@ -9,7 +13,7 @@ cask "raycast"
 
 # ── Terminal + prompt ───────────────────────────────────────────────────────
 cask "ghostty"
-cask "font-jetbrains-mono-nerd-font" # required by the adopted ghostty config
+# The font (OpenMono) has no cask yet -- .chezmoiscripts/..15-openmono installs it.
 brew "starship"
 brew "chezmoi"
 
@@ -51,10 +55,11 @@ brew "tcl-tk"
 brew "unixodbc"
 
 # ── Fonts ───────────────────────────────────────────────────────────────────
-cask "font-iosevka"
-cask "font-monaspace"
-cask "font-ia-writer-duospace"
-cask "font-victor-mono-nerd-font"
+# Every monospace slot (Ghostty, VS Code editor + terminal) is OpenMono, which
+# is installed by .chezmoiscripts/run_onchange_before_15-openmono.sh because it
+# has no Homebrew cask yet. Iosevka, Monaspace, Victor Mono and JetBrains Mono
+# Nerd Font were dropped on 2026-12-02 -- nothing references them any more.
+cask "font-ia-writer-duospace"       # prose font, not a code font
 
 # ── GUI ─────────────────────────────────────────────────────────────────────
 cask "1password"
@@ -62,15 +67,21 @@ cask "1password-cli"
 cask "visual-studio-code"
 cask "copilot-cli"
 cask "claude"
-cask "claude-code"
+cask "claude-code@latest"
 cask "codexbar"
 cask "spotify"
 cask "bruno"
+cask "fluidvoice"
+cask "zen"                           # personal browsing, on both Macs (Arc is retired)
+cask "datagrip"
 cask "tablepro"
 cask "obsidian"
 cask "google-chrome"
 {{ if .work }}
 # ── Cegeka ──────────────────────────────────────────────────────────────────
+# Browser: Microsoft Edge. Not listed -- on a Cegeka Mac it arrives through
+# Company Portal with Office/Teams/Defender, and a brew cask would collide with
+# that copy. `dotfiles-doctor` checks it is there.
 cask "mongodb-compass"
 brew "azure-cli"
 brew "openshift-cli"

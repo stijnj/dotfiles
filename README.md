@@ -30,6 +30,45 @@ Then:
 dotfiles-doctor      # pass/fail on everything a script can check
 ```
 
+## Keeping both Macs in sync
+
+The repo is the only thing that travels between the work and the personal Mac.
+
+```bash
+# On the machine where you changed something
+cd ~/dotfiles && git add -A && git commit && git push
+
+# On the other machine
+dotfiles-update            # git pull + chezmoi apply + dotfiles-doctor
+dotfiles-update --upgrade  # same, and `brew upgrade` everything
+```
+
+- **New app or CLI?** Install it with brew, then add it to
+  `.chezmoitemplates/Brewfile` — in the common part, or inside the `.work` /
+  personal block. `dotfiles-doctor` prints everything that is installed but not
+  recorded, so forgetting shows up the next time it runs.
+- **Changed a setting in an app's UI** (VS Code, Karabiner)? `chezmoi re-add`
+  copies the live file back into the repo.
+- **Apps that are not in the Brewfile on purpose** — they come from Company
+  Portal on the Cegeka Mac: Edge, Office, Teams, OneDrive, Defender, BIG-IP
+  Edge Client. Installers that need sudo and a reboot are also left out:
+  DisplayLink Manager, Logi Options+.
+
+## Browsers and font
+
+| | Work (Cegeka) | Personal |
+|---|---|---|
+| Browser | Microsoft Edge (Company Portal) for work, Zen for personal browsing | Zen |
+
+Arc is retired on both; `dotfiles-doctor` fails while it is still installed.
+
+Every monospace slot uses [OpenMono](https://openmono.com): `OpenMono` in the
+VS Code editor, `OpenMono Nerd` (same face plus Nerd Font icons, which the
+starship prompt needs) in Ghostty and the VS Code terminal. It has no Homebrew
+cask yet, so `.chezmoiscripts/run_onchange_before_15-openmono.sh` downloads the
+pinned release from GitHub, checks its SHA-256 and copies it into
+`~/Library/Fonts/OpenMono`. To upgrade, bump the version and checksums there.
+
 ## Manual steps
 
 Nothing below can be scripted. `dotfiles-doctor` reports each one.
@@ -46,6 +85,11 @@ Nothing below can be scripted. `dotfiles-doctor` reports each one.
       Mission Control** to bind `⌃1`..`⌃9`, then **Dock › right-click an app ›
       Options › Assign To** to pin apps to a space. Undecided — the old
       assignments are recorded in `docs/rejected/`.
+- [ ] **Default browser** — **System Settings › Desktop & Dock › Default web
+      browser**: Edge on the work Mac (Zen is there too, for personal browsing),
+      Zen on the personal one. macOS insists
+      on a confirmation dialog, so it cannot be scripted. Sign in to the
+      browser's own sync to get bookmarks and extensions back.
 - [ ] **Raycast hotkeys** — main hotkey to Caps+Space (`⌘⌃⌥Space`), clipboard
       history to Caps+V. Leave `⌘Space` on Spotlight so corporate search still
       works. Add `~/.config/raycast/scripts` under Script Commands (`⇧⌘G` in the
@@ -82,13 +126,13 @@ Nothing below can be scripted. `dotfiles-doctor` reports each one.
 |---|---|
 | `.chezmoi.toml.tmpl` | The three init prompts, and `sourceDir` — this repo lives at `~/dotfiles`, not chezmoi's default `~/.local/share/chezmoi` |
 | `.chezmoitemplates/Brewfile` | Package list, rendered inline by the brew script — never written to `$HOME` |
-| `.chezmoiscripts/` | Homebrew, macOS defaults, VS Code extensions, the manual checklist |
+| `.chezmoiscripts/` | Homebrew, the OpenMono font, macOS defaults, VS Code extensions, the manual checklist |
 | `dot_zshrc.tmpl` | zsh + oh-my-zsh + starship |
 | `dot_gitconfig.tmpl` | Identity split by remote URL |
 | `private_dot_config/` | ghostty, karabiner (Caps Lock → Super, nothing else), starship, git, raycast |
 | `docs/rejected/` | Things deliberately removed, kept as a record — not config |
 | `dot_claude/` | Claude Code settings, statusline, skills |
-| `dot_local/bin/` | `dotfiles-doctor` |
+| `dot_local/bin/` | `dotfiles-doctor`, `dotfiles-update` |
 
 ## Decisions
 

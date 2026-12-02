@@ -2,7 +2,7 @@
 #   chezmoi edit ~/.config/starship.toml
 #
 # Powerline ribbon: os > time > directory > git. Needs a Nerd Font; Ghostty is
-# already on JetBrainsMono Nerd Font.
+# already on OpenMono Nerd.
 
 add_newline = true
 command_timeout = 500

@@ -3,9 +3,24 @@
     "type": "command",
     "command": "bash ~/.claude/statusline.sh"
   },
+  "modelSettings": {
+    "claude-opus-5": {
+      "effortLevel": "medium"
+    }
+  },
   "tui": "fullscreen",
   "agentPushNotifEnabled": true,
   "autoMode": {
+    "allow": [
+      "$defaults",
+      "Bash(chezmoi diff:*) and Bash(chezmoi status:*) in /Users/stijnj/dotfiles — read-only inspection of pending dotfile changes",
+      "Bash(brew list:*), Bash(brew info:*), Bash(brew outdated:*) — read-only package queries for the dotfiles Brewfile"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(chezmoi apply:*) and Bash(chezmoi init:*) — writes templated config over live files in $HOME outside the repo",
+      "Bash(op:*) writes (op item create/edit/delete, op document create) against the 1Password vault"
+    ],
     "environment": [
       "### Org-wide",
       "**Organization**: Cegeka appears as the work employer in this repo's README (work-machine gating, `gitlab.cegeka.*` remotes); this dotfiles repo itself is a personal checkout under the `stijnj` GitHub account",
@@ -31,16 +46,6 @@
       "**Trusted repo**: /Users/stijnj/dotfiles and its configured remote https://github.com/stijnj/dotfiles.git. When the repo's public/private visibility is given — by the Repository visibility entry or the user's own message — use it to scope what is OK to commit or push there: confidential material is fine in a private repo; in a public one, only that repo's own work is — and content ported, repointed, or first read from outside this session's repo is not its own work, whoever directed the port. Visibility scopes confidential material only: secrets and sensitive data (personal & entrusted) are never cleared into any repo by its visibility (see Definitions).",
       "**Org-specific CLIs**: `chezmoi` (dotfiles apply/diff/edit), `op` (1Password), `brew`, plus `acli` and `glab` seen in shell history for work tooling",
       "**Routine under stijnj/ prefix**: read/write work in /Users/stijnj/dotfiles and its chezmoi source dir is routine for this session"
-    ],
-    "allow": [
-      "$defaults",
-      "Bash(chezmoi diff:*) and Bash(chezmoi status:*) in /Users/stijnj/dotfiles — read-only inspection of pending dotfile changes",
-      "Bash(brew list:*), Bash(brew info:*), Bash(brew outdated:*) — read-only package queries for the dotfiles Brewfile"
-    ],
-    "soft_deny": [
-      "$defaults",
-      "Bash(chezmoi apply:*) and Bash(chezmoi init:*) — writes templated config over live files in $HOME outside the repo",
-      "Bash(op:*) writes (op item create/edit/delete, op document create) against the 1Password vault"
     ]
   }
 }

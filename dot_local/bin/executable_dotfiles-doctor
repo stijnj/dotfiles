@@ -19,6 +19,37 @@ echo "Applications"
 [ -d "/Applications/Raycast.app" ] && ok "Raycast installed" || bad "Raycast missing"
 [ -d "/Applications/Ghostty.app" ] && ok "Ghostty installed" || bad "Ghostty missing"
 
+
+echo
+echo "Browser"
+# Zen is the personal browser and is on both Macs (Brewfile). The work Mac
+# additionally has Edge, which arrives through Company Portal.
+[ -d "/Applications/Zen.app" ] && ok "Zen installed (personal browsing)" \
+  || bad "Zen missing (brew install --cask zen)"
+if [ "$(chezmoi execute-template '{{ .work }}' 2>/dev/null)" = "true" ]; then
+  [ -d "/Applications/Microsoft Edge.app" ] && ok "Microsoft Edge installed (work browser)" \
+    || bad "Microsoft Edge missing — install it from Company Portal"
+fi
+[ -d "/Applications/Arc.app" ] && bad "Arc is still installed — retired, drag it to the Trash" \
+  || ok "Arc not installed"
+
+echo
+echo "Font"
+# OpenMono in editors, OpenMono Nerd in terminals. Asked of Ghostty rather than
+# checked as files on disk, so this fails if the family NAME the configs use
+# does not resolve — which is what actually breaks rendering.
+_gh="/Applications/Ghostty.app/Contents/MacOS/ghostty"
+if [ -x "$_gh" ]; then
+  _fonts="$("$_gh" +list-fonts 2>/dev/null | grep -v '^ ' || true)"
+  for _f in "OpenMono" "OpenMono Nerd"; do
+    grep -qx "$_f" <<<"$_fonts" && ok "font family \"$_f\" resolves" \
+      || bad "font family \"$_f\" not found — run: chezmoi apply"
+  done
+else
+  [ -f "$HOME/Library/Fonts/OpenMono/.version" ] && ok "OpenMono files installed" \
+    || bad "OpenMono not installed — run: chezmoi apply"
+fi
+
 echo
 echo "Karabiner driver"
 if pgrep -qf 'Karabiner-VirtualHIDDevice-Daemon' 2>/dev/null; then
@@ -88,6 +119,22 @@ else
   bad "Brewfile has missing packages:"
   echo "$_missing" | sed 's/^/      /'
   echo "      Anything needing sudo must be installed by hand."
+fi
+
+# The reverse direction: installed here, but not recorded in the Brewfile, so
+# the other Mac would never get it. Informational — it is not a failure to try
+# something out, only to forget to write it down once it sticks.
+_bf=$(mktemp)
+chezmoi execute-template '{{ template "Brewfile" . }}' > "$_bf"
+# Only what was installed on request — not dependencies. Names are compared
+# without their tap prefix (atlassian/acli/acli -> acli).
+_want=$(sed -nE 's/^(brew|cask) "([^"]+)".*/\2/p' "$_bf" | sed 's|.*/||' | sort -u)
+_have=$( { brew leaves --installed-on-request; brew list --cask; } 2>/dev/null | sed 's|.*/||' | sort -u)
+_extra=$(comm -13 <(echo "$_want") <(echo "$_have"))
+rm -f "$_bf"
+if [ -n "$_extra" ]; then
+  printf '  \033[33m!\033[0m installed but not in the Brewfile (add to .chezmoitemplates/Brewfile, or brew uninstall):\n'
+  echo "$_extra" | sed 's/^/      /'
 fi
 
 echo
