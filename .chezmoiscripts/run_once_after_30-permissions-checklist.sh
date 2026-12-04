@@ -18,9 +18,6 @@ cat <<'TXT'
      Main hotkey      -> Caps + Space  (⌘⌃⌥Space)
      Clipboard history-> Caps + V
      Leave ⌘Space on Spotlight so corporate search still works.
-     Script Commands  -> Add Directory -> ~/.config/raycast/scripts
-     (press Shift-Cmd-G in the picker; .config is hidden)
-     Give "Keybindings" the hotkey Caps + K.
 
      Window Management -- the whole window keymap. Raycast stores hotkeys
      in its own database with no export, so this cannot be scripted and

@@ -83,7 +83,7 @@ cask "google-chrome"
 # Company Portal with Office/Teams/Defender, and a brew cask would collide with
 # that copy. `dotfiles-doctor` checks it is there.
 cask "mongodb-compass"
-brew "azure-cli"
+cask "azure-cli"                     # Homebrew moved it from a formula to a cask
 brew "openshift-cli"
 brew "helm"
 brew "glab"

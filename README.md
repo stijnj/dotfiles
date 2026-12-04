@@ -92,8 +92,7 @@ Nothing below can be scripted. `dotfiles-doctor` reports each one.
       browser's own sync to get bookmarks and extensions back.
 - [ ] **Raycast hotkeys** — main hotkey to Caps+Space (`⌘⌃⌥Space`), clipboard
       history to Caps+V. Leave `⌘Space` on Spotlight so corporate search still
-      works. Add `~/.config/raycast/scripts` under Script Commands (`⇧⌘G` in the
-      file picker — `.config` is hidden) and give "Keybindings" the hotkey Caps+K.
+      works.
 - [ ] **Raycast Window Management** — the whole window keymap. Raycast stores
       hotkeys in its own database with no supported export, so this cannot be
       scripted or committed and must be redone on every machine. Raycast
@@ -129,7 +128,7 @@ Nothing below can be scripted. `dotfiles-doctor` reports each one.
 | `.chezmoiscripts/` | Homebrew, the OpenMono font, macOS defaults, VS Code extensions, the manual checklist |
 | `dot_zshrc.tmpl` | zsh + oh-my-zsh + starship |
 | `dot_gitconfig.tmpl` | Identity split by remote URL |
-| `private_dot_config/` | ghostty, karabiner (Caps Lock → Super, nothing else), starship, git, raycast |
+| `private_dot_config/` | ghostty, karabiner (Caps Lock → Super, nothing else), starship, git |
 | `docs/rejected/` | Things deliberately removed, kept as a record — not config |
 | `dot_claude/` | Claude Code settings, statusline, skills |
 | `dot_local/bin/` | `dotfiles-doctor`, `dotfiles-update` |
