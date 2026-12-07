@@ -47,5 +47,18 @@
       "**Org-specific CLIs**: `chezmoi` (dotfiles apply/diff/edit), `op` (1Password), `brew`, plus `acli` and `glab` seen in shell history for work tooling",
       "**Routine under stijnj/ prefix**: read/write work in /Users/stijnj/dotfiles and its chezmoi source dir is routine for this session"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
   }
 }
