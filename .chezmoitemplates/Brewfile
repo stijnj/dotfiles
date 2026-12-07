@@ -36,6 +36,7 @@ brew "uv"
 # ── Git ─────────────────────────────────────────────────────────────────────
 brew "git"
 brew "git-lfs"
+brew "gh"                            # GitHub CLI; needs `gh auth login` once
 
 # ── Containers ──────────────────────────────────────────────────────────────
 brew "docker"
