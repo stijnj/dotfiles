@@ -131,7 +131,7 @@ Nothing below can be scripted. `dotfiles-doctor` reports each one.
 | `.chezmoi.toml.tmpl` | The three init prompts, and `sourceDir` — this repo lives at `~/dotfiles`, not chezmoi's default `~/.local/share/chezmoi` |
 | `.chezmoitemplates/Brewfile` | Package list, rendered inline by the brew script — never written to `$HOME` |
 | `.chezmoiscripts/` | Homebrew, the OpenMono font, macOS defaults, VS Code extensions, the manual checklist |
-| `dot_zshrc.tmpl` | zsh + oh-my-zsh + starship |
+| `dot_zshrc.tmpl` | plain zsh (no framework) + autosuggestions + starship |
 | `dot_gitconfig.tmpl` | Identity split by remote URL |
 | `private_dot_config/` | karabiner (Caps Lock → Super, nothing else), starship, git |
 | `docs/rejected/` | Things deliberately removed, kept as a record — not config |
