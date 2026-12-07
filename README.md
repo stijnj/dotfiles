@@ -64,7 +64,7 @@ Arc is retired on both; `dotfiles-doctor` fails while it is still installed.
 
 Every monospace slot uses [OpenMono](https://openmono.com): `OpenMono` in the
 VS Code editor, `OpenMono Nerd` (same face plus Nerd Font icons, which the
-starship prompt needs) in Ghostty and the VS Code terminal. It has no Homebrew
+starship prompt needs) in Rex and the VS Code terminal. It has no Homebrew
 cask yet, so `.chezmoiscripts/run_onchange_before_15-openmono.sh` downloads the
 pinned release from GitHub, checks its SHA-256 and copies it into
 `~/Library/Fonts/OpenMono`. To upgrade, bump the version and checksums there.
@@ -90,6 +90,11 @@ Nothing below can be scripted. `dotfiles-doctor` reports each one.
       Zen on the personal one. macOS insists
       on a confirmation dialog, so it cannot be scripted. Sign in to the
       browser's own sync to get bookmarks and extensions back.
+- [ ] **Rex font** — Rex (cask `rex-app`) keeps appearance in its own
+      Settings, not in `~/.config/rex/init.lua` (that file only holds keybinds,
+      and there are none to carry over). Set the font to **OpenMono Nerd**
+      at 14pt.
+      Ghostty's old settings are in `docs/rejected/ghostty.md`.
 - [ ] **Raycast hotkeys** — main hotkey to Caps+Space (`⌘⌃⌥Space`), clipboard
       history to Caps+V. Leave `⌘Space` on Spotlight so corporate search still
       works.
@@ -128,7 +133,7 @@ Nothing below can be scripted. `dotfiles-doctor` reports each one.
 | `.chezmoiscripts/` | Homebrew, the OpenMono font, macOS defaults, VS Code extensions, the manual checklist |
 | `dot_zshrc.tmpl` | zsh + oh-my-zsh + starship |
 | `dot_gitconfig.tmpl` | Identity split by remote URL |
-| `private_dot_config/` | ghostty, karabiner (Caps Lock → Super, nothing else), starship, git |
+| `private_dot_config/` | karabiner (Caps Lock → Super, nothing else), starship, git |
 | `docs/rejected/` | Things deliberately removed, kept as a record — not config |
 | `dot_claude/` | Claude Code settings, statusline, skills |
 | `dot_local/bin/` | `dotfiles-doctor`, `dotfiles-update` |

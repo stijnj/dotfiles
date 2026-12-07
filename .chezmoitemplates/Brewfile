@@ -12,7 +12,7 @@ cask "karabiner-elements"            # needs a driver extension approved by hand
 cask "raycast"
 
 # ── Terminal + prompt ───────────────────────────────────────────────────────
-cask "ghostty"
+cask "rex-app"                       # replaced Ghostty on 2026-12-07
 # The font (OpenMono) has no cask yet -- .chezmoiscripts/..15-openmono installs it.
 brew "starship"
 brew "chezmoi"
@@ -55,7 +55,7 @@ brew "tcl-tk"
 brew "unixodbc"
 
 # ── Fonts ───────────────────────────────────────────────────────────────────
-# Every monospace slot (Ghostty, VS Code editor + terminal) is OpenMono, which
+# Every monospace slot (Rex, VS Code editor + terminal) is OpenMono, which
 # is installed by .chezmoiscripts/run_onchange_before_15-openmono.sh because it
 # has no Homebrew cask yet. Iosevka, Monaspace, Victor Mono and JetBrains Mono
 # Nerd Font were dropped on 2026-12-02 -- nothing references them any more.

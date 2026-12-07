@@ -1,3 +1,10 @@
+# Ghostty
+
+Replaced by [Rex](https://www.superlogical.com/rex) on 2026-12-07. Rex keeps
+theme, font and padding in its own Settings, not in `init.lua`, so none of this
+carries over automatically. Kept as a record of what the terminal looked like.
+
+```ini
 # ~/.config/ghostty/config
 
 # ── Theme ────────────────────────────────────
@@ -32,3 +39,4 @@ macos-option-as-alt = left
 macos-non-native-fullscreen = true
 
 mouse-scroll-multiplier = 0.95
+```

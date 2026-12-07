@@ -1,8 +1,8 @@
 # ~/.config/starship.toml — managed by chezmoi. Edit the source, not this file:
 #   chezmoi edit ~/.config/starship.toml
 #
-# Powerline ribbon: os > time > directory > git. Needs a Nerd Font; Ghostty is
-# already on OpenMono Nerd.
+# Powerline ribbon: os > time > directory > git. Needs a Nerd Font; Rex is set to
+# OpenMono Nerd in its Settings.
 
 add_newline = true
 command_timeout = 500

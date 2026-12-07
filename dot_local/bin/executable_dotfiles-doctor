@@ -17,7 +17,10 @@ echo "Applications"
 [ -d "/Applications/Karabiner-Elements.app" ] && ok "Karabiner-Elements installed" \
   || bad "Karabiner-Elements missing (brew install --cask karabiner-elements, needs sudo)"
 [ -d "/Applications/Raycast.app" ] && ok "Raycast installed" || bad "Raycast missing"
-[ -d "/Applications/Ghostty.app" ] && ok "Ghostty installed" || bad "Ghostty missing"
+[ -d "/Applications/Rex.app" ] && ok "Rex installed" \
+  || bad "Rex missing — brew install --cask rex-app"
+[ -d "/Applications/Ghostty.app" ] && bad "Ghostty is still installed — replaced by Rex: brew uninstall --cask ghostty" \
+  || ok "Ghostty not installed"
 
 
 echo
@@ -35,20 +38,14 @@ fi
 
 echo
 echo "Font"
-# OpenMono in editors, OpenMono Nerd in terminals. Asked of Ghostty rather than
-# checked as files on disk, so this fails if the family NAME the configs use
-# does not resolve — which is what actually breaks rendering.
-_gh="/Applications/Ghostty.app/Contents/MacOS/ghostty"
-if [ -x "$_gh" ]; then
-  _fonts="$("$_gh" +list-fonts 2>/dev/null | grep -v '^ ' || true)"
-  for _f in "OpenMono" "OpenMono Nerd"; do
-    grep -qx "$_f" <<<"$_fonts" && ok "font family \"$_f\" resolves" \
-      || bad "font family \"$_f\" not found — run: chezmoi apply"
-  done
-else
-  [ -f "$HOME/Library/Fonts/OpenMono/.version" ] && ok "OpenMono files installed" \
-    || bad "OpenMono not installed — run: chezmoi apply"
-fi
+# OpenMono in editors, OpenMono Nerd in terminals. Asked of macOS's font
+# manager rather than checked as files on disk, so this fails if the family
+# NAME the configs use does not resolve — which is what actually breaks rendering.
+_fonts="$(osascript -l JavaScript -e 'ObjC.import("AppKit"); ObjC.deepUnwrap($.NSFontManager.sharedFontManager.availableFontFamilies).join("\n")' 2>/dev/null || true)"
+for _f in "OpenMono" "OpenMono Nerd"; do
+  grep -qx "$_f" <<<"$_fonts" && ok "font family \"$_f\" resolves" \
+    || bad "font family \"$_f\" not found — run: chezmoi apply"
+done
 
 echo
 echo "Karabiner driver"
