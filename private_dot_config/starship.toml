@@ -18,8 +18,7 @@ $directory\
 ${custom.git_host}\
 $git_branch\
 $git_status\
-[](fg:yellow)\
- $character
+[](fg:yellow)
 """
 
 # ── Colours ────────────────────────────────────────────────────────────
@@ -86,7 +85,3 @@ stashed    = " "
 staged     = " "
 renamed    = " "
 deleted    = " "
-
-[character]
-success_symbol = "[→](bold cyan)"
-error_symbol   = "[→](bold red)"
