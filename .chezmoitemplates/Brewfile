@@ -72,7 +72,7 @@ cask "claude-code@latest"
 cask "codexbar"
 cask "spotify"
 cask "bruno"
-cask "fluidvoice"
+cask "anomaly-hex"
 cask "zen"                           # personal browsing, on both Macs (Arc is retired)
 cask "datagrip"
 cask "tablepro"
