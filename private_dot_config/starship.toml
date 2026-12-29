@@ -18,7 +18,7 @@ $directory\
 ${custom.git_host}\
 $git_branch\
 $git_status\
-[](fg:yellow)
+[](fg:yellow) \
 """
 
 # ── Colours ────────────────────────────────────────────────────────────
